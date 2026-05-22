@@ -1,0 +1,16 @@
+services:
+  jupyter:
+    image: ${IMAGE:-jupyter/base-notebook:latest}
+    container_name: ${CONTAINER_NAME:-jupyter}
+    restart: ${RESTART_POLICY:-unless-stopped}
+    ports:
+      - "${HOST_PORT:-8888}:${CONTAINER_PORT:-8888}"
+    volumes:
+      - ${DATA_VOLUME:-jupyter-data}:/home/jovyan/work
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=${JUPYTER_TOKEN:-}
+
+volumes:
+  jupyter-data:
+    name: ${DATA_VOLUME:-jupyter-data}
